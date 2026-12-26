@@ -1,6 +1,6 @@
 # Math Atelier
 
-An interactive course that works offline: logic, set theory, combinatorics, graph theory, modular and complex numbers, group theory, Galois theory and Fourier analysis. 44 lessons, 49 labs, plain HTML, CSS and JavaScript with no build step and no dependencies.
+An interactive course that works offline: logic, set theory, combinatorics, graph theory, modular and complex numbers, generating functions, group theory, Galois theory, Fourier analysis and zeta functions. 53 lessons, 58 labs, plain HTML, CSS and JavaScript with no build step and no dependencies.
 
 ## Use it
 

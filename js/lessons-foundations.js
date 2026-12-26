@@ -418,7 +418,7 @@ Let $A = 1 + x + x^2 + \dots$ Then $xA = x + x^2 + \dots$, which is $A - 1$.
 So $A - xA = 1$, giving $A = \frac{1}{1 - x}$. An infinite sequence has become a small fraction.
 Coins of value 1 and 2 therefore give $\frac{1}{(1-x)(1-x^2)}$. All the counts are inside this one expression.
 
-Combining two sequences by $c_n = \sum_k a_k b_{n-k}$ is called **convolution**. Generating functions turn convolution into multiplication. So does the Fourier transform, and that is not a coincidence: a Fourier transform is a generating function evaluated at points on the unit circle.
+Combining two sequences by $c_n = \sum_k a_k b_{n-k}$ is called **convolution**. Generating functions turn convolution into multiplication. So does the Fourier transform, and that is not a coincidence: a Fourier transform is a generating function evaluated at points on the unit circle. The [[gf-basics|Generating functions]] unit takes this much further.
 
 @idea For a recurrence, ask what the last step was. A generating function stores a whole sequence as one object, and multiplying such objects combines choices.`,
 practice: [() => { const n = rnd(6, 12), F = [1, 1]; for (let i = 2; i <= n; i++) F.push(F[i - 1] + F[i - 2]); return {q: `You climb ${n} stairs taking 1 or 2 at a time. In how many ways?`, a: F[n], why: `The last move was 1 or 2, so $s_n = s_{n-1} + s_{n-2}$: ${F.slice(1).join(', ')}.`}; }, () => { const n = rnd(3, 9); return {q: `The Tower of Hanoi satisfies $h_n = 2h_{n-1} + 1$ with $h_1 = 1$. What is $h_{${n}}$?`, a: 2 ** n - 1, why: `The pattern 1, 3, 7, 15 is $2^n - 1$.`}; }],

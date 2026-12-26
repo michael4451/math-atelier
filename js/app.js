@@ -7,12 +7,14 @@ const GLYPH = {
   num: (() => { const p = range(7).map(i => { const a = TAU * i * 3 / 7 - Math.PI / 2; return `${50 + 40 * Math.cos(a)} ${50 + 40 * Math.sin(a)}`; }); return `<circle cx="50" cy="50" r="40" fill="var(--yellow)"/><path d="M${p.join('L')}z" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linejoin="round"/>`; })(),
   group: '<path d="M50 60L50 8L95 86z" fill="var(--red)"/><path d="M50 60L95 86L5 86z" fill="var(--blue)"/><path d="M50 60L5 86L50 8z" fill="var(--yellow)"/>',
   galois: '<path d="M50 14L16 50L50 86L84 50z M50 14V86" stroke="var(--ink)" stroke-width="4" fill="none"/><rect x="39" y="3" width="22" height="22" fill="var(--red)"/><rect x="5" y="39" width="22" height="22" fill="var(--blue)"/><rect x="39" y="39" width="22" height="22" fill="var(--yellow)"/><rect x="73" y="39" width="22" height="22" fill="var(--blue)"/><rect x="39" y="75" width="22" height="22" fill="var(--ink)"/>',
+  gf: '<path d="M4 14H96M20 14V30M50 14V30M80 14V30" stroke="var(--ink)" stroke-width="4" fill="none"/><rect x="8" y="30" width="24" height="18" fill="var(--red)"/><rect x="38" y="30" width="24" height="36" fill="var(--yellow)"/><rect x="68" y="30" width="24" height="62" fill="var(--blue)"/>',
+  zeta: '<rect x="26" y="5" width="48" height="90" fill="var(--yellow)"/><path d="M50 5V95" stroke="var(--ink)" stroke-width="4"/><path d="M4 74H96" stroke="var(--ink)" stroke-width="3"/><circle cx="50" cy="52" r="7" fill="var(--red)"/><circle cx="50" cy="32" r="7" fill="var(--red)"/><circle cx="50" cy="14" r="7" fill="var(--red)"/>',
   fourier: '<circle cx="29" cy="50" r="25" fill="var(--blue)"/><path d="M29 50L46 32" stroke="var(--yellow)" stroke-width="5"/><path d="M46 32C56 18 62 32 68 50S84 82 96 52" stroke="var(--red)" stroke-width="6" fill="none"/>'
 };
 const glyph = id => { const v = s('svg', {viewBox: '0 0 100 100', 'aria-hidden': 'true'}); v.innerHTML = GLYPH[id]; return v; };
-const UC = {logic: 'ink', sets: 'red', comb: 'yellow', graph: 'blue', num: 'yellow', group: 'red', galois: 'blue', fourier: 'red'};
-const MAP = {logic: [82, 62], sets: [262, 62], comb: [442, 62], graph: [570, 236], num: [172, 236], group: [362, 236], galois: [500, 412], fourier: [250, 412]};
-const LINKS = [['logic','sets'],['sets','comb'],['comb','graph'],['sets','num'],['sets','group'],['num','group'],['group','galois'],['num','fourier'],['group','fourier']];
+const UC = {logic: 'ink', sets: 'red', comb: 'yellow', graph: 'blue', num: 'yellow', group: 'red', galois: 'blue', fourier: 'red', gf: 'blue', zeta: 'yellow'};
+const MAP = {logic: [82, 62], sets: [247, 62], comb: [412, 62], graph: [577, 62], group: [130, 236], num: [330, 236], gf: [530, 236], galois: [110, 412], fourier: [330, 412], zeta: [550, 412]};
+const LINKS = [['logic','sets'],['sets','comb'],['comb','graph'],['sets','num'],['sets','group'],['num','group'],['group','galois'],['num','fourier'],['group','fourier'],['comb','gf'],['gf','zeta'],['fourier','zeta']];
 
 const $ = q => document.querySelector(q);
 const byId = id => LESSONS.find(l => l.id === id);
@@ -52,7 +54,7 @@ function home() {
       s('text', {x, y: y + 62, 'text-anchor': 'middle'}, u.short), s('text', {x, y: y + 81, 'text-anchor': 'middle', class: 'sub'}, `${doneIn(u.id)} of ${inUnit(u.id).length}`))); });
   $('main').replaceChildren(
     h('section', {class: 'hero'}, h('div', {}, h('h1', {}, 'Learn abstract mathematics by moving it around'),
-      h('p', {}, `${total} short lessons take you from “what is a proof?” to why no formula solves the quintic, and how any signal is a sum of circles. Each has something to play with, a worked example and questions that check you understood.`),
+      h('p', {}, `${total} short lessons take you from “what is a proof?” to why no formula solves the quintic, how any signal is a sum of circles, and how zeta encodes the primes. Each has something to play with, a worked example and questions that check you understood.`),
       h('p', {}, done ? `You have finished ${done} of ${total} lessons.` : 'The arrows show what to learn first. No background beyond school algebra is needed.'),
       h('a', {class: 'pri', href: '#/l/' + go.id}, (done || last ? 'Continue: ' : 'Start: ') + go.title)), svg),
     h('section', {class: 'units'}, UNITS.map(u => h('div', {class: 'u'}, glyph(u.id), h('div', {}, h('h2', {}, u.title), h('p', {}, u.about)),

@@ -7,7 +7,7 @@ body: R`Play three notes on a piano. One pressure wave reaches your ear: a singl
 
 @lab waves
 
-Building the black curve from its ingredients is easy: just add. Going back is the hard direction. Given only the black curve, find the heights and frequencies.
+Building the bold curve from its ingredients is easy: just add. Going back is the hard direction. Given only the bold curve, find the heights and frequencies.
 
 @def Time domain and frequency domain: The same signal has two complete descriptions. The **time domain** says how strong it is at each moment. The **frequency domain**, or **spectrum**, says how much of each frequency it contains.
 
@@ -239,7 +239,7 @@ A quarter-lap shift multiplies the coefficient $c_n$ by $e^{2\pi i n/4} = i^n$.
 So $i^n c_n = i \, c_n$. Either $c_n = 0$ or $i^n = i$.
 And $i^n = i$ means $n \equiv 1 \pmod{4}$: exactly $\dots, -7, -3, 1, 5, 9, \dots$ Symmetry has switched off three quarters of the frequencies.
 
-That was group theory making a Fourier calculation unnecessary. The last lesson follows that thread to its end.
+That was group theory making a Fourier calculation unnecessary. The next lesson follows that thread to its end.
 
 @idea A drawing is a periodic complex function. Its Fourier coefficients are circles, and symmetry decides which circles can appear.`.replace(/\\pmod\{(\w+)\}/g, R`\;(\text{mod } $1)`),
 quiz: [[R`In the drawing machine, the circle with $n = 0$…`, ['does not turn; it sets the centre of the drawing', 'is the largest', 'turns fastest'], 'It is the average position.'],
